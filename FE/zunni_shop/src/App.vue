@@ -66,44 +66,24 @@
               >
                 Sản phẩm
               </RouterLink>
+
               <RouterLink
-                to="/sanPham/hoa-tiet"
+                to="/sanPham/san-pham-chi-tiet"
                 class="nav-link px-3 py-2 rounded-3"
                 active-class="active"
               >
-                Họa tiết
+                Chi tiết sản phẩm
               </RouterLink>
+
               <RouterLink
-                to="/sanPham/chat-lieu-vai"
+                to="/sanPham/thuoc-tinh"
                 class="nav-link px-3 py-2 rounded-3"
                 active-class="active"
               >
-                Chất liệu vải
-              </RouterLink>
-              <RouterLink
-                to="/sanPham/kich-thuoc"
-                class="nav-link px-3 py-2 rounded-3"
-                active-class="active"
-              >
-                Kích thước
-              </RouterLink>
-              <RouterLink
-                to="/sanPham/kieu-dang"
-                class="nav-link px-3 py-2 rounded-3"
-                active-class="active"
-              >
-                Kiểu dáng
-              </RouterLink>
-              <RouterLink
-                to="/sanPham/mau-sac"
-                class="nav-link px-3 py-2 rounded-3"
-                active-class="active"
-              >
-                Màu sắc
+                Thuộc tính (Màu/Size...)
               </RouterLink>
             </div>
           </div>
-
           <RouterLink
             to="/customers"
             class="nav-link d-flex align-items-center px-3 py-2 rounded-3 mb-1"
@@ -152,7 +132,7 @@
 <script setup>
 import { ref, watchEffect } from "vue";
 import { RouterLink, RouterView, useRoute, useRouter } from "vue-router";
-import Header from "./layout/header.vue"; // Hãy nhớ viết lại file này!
+import Header from "./layout/header.vue";
 
 const $route = useRoute();
 const router = useRouter();
@@ -172,6 +152,7 @@ watchEffect(() => {
 
 function toggleProductsMenu() {
   isProductsOpen.value = !isProductsOpen.value;
+  // Nếu mở menu mà chưa ở trang con nào, chuyển hướng về trang tổng quan
   if (isProductsOpen.value && !$route.path.startsWith("/sanPham")) {
     router.push("/sanPham/tong-quan");
   }
@@ -184,17 +165,8 @@ function logout() {
 </script>
 
 <style>
-/* Bootstrap xử lý reset body, nên bạn không cần "body { margin: 0 ... }"
-  Tuy nhiên, chúng ta cần định nghĩa style cho .nav-link.active
-  vì RouterLink không tự động thêm class "active" của Bootstrap.
-  Code trên đã dùng "active-class='active'" để giải quyết việc này.
-*/
-
-/* Bạn có thể tùy chỉnh màu "active" của Bootstrap tại đây
-  nếu bạn không thích màu xanh dương mặc định
-*/
 .nav-link.active {
-  background-color: #0d6efd; /* Màu primary mặc định của Bootstrap */
+  background-color: #0d6efd;
   color: white !important;
 }
 </style>

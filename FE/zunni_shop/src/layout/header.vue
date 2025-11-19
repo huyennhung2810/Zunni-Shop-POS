@@ -54,44 +54,43 @@ import { useRoute } from "vue-router";
 
 const route = useRoute();
 
-// Breadcrumb động theo route, sử dụng đường dẫn Nested Routes
+// Breadcrumb động theo route
 const breadcrumb = computed(() => {
   const path = route.path;
 
+  // 1. Các trang cấp 1 cơ bản
   if (path === "/") return ["Trang chủ"];
   if (path === "/pos") return ["Bán hàng tại quầy"];
   if (path === "/orders") return ["Quản lý đơn hàng"];
-
-  // Logic cho nhóm Quản lý sản phẩm (Đã ánh xạ từ số sang tên)
-  if (path.startsWith("/sanPham") || path.startsWith("/products")) {
-    if (path === "/sanPham/tong-quan") return ["Quản lý sản phẩm", "Sản phẩm"];
-    if (path === "/sanPham/hoa-tiet") return ["Quản lý sản phẩm", "Họa tiết"];
-    if (path === "/sanPham/chat-lieu-vai")
-      return ["Quản lý sản phẩm", "Chất liệu vải"]; // SỬA: Không phải "Màu sắc"
-    if (path === "/sanPham/kich-thuoc")
-      return ["Quản lý sản phẩm", "Kích thước"];
-    if (path === "/sanPham/kieu-dang") return ["Quản lý sản phẩm", "Kiểu dáng"]; // SỬA: Không phải "màu sắc"
-    if (path === "/sanPham/mau-sac") return ["Quản lý sản phẩm", "Màu sắc"];
-
-    if (path === "/products/categories")
-      return ["Quản lý sản phẩm", "Danh mục"];
-
-    return ["Quản lý sản phẩm"];
-  }
-
   if (path === "/customers") return ["Khách hàng"];
   if (path === "/employee") return ["Nhân viên"];
   if (path === "/discounts") return ["Phiếu giảm giá"];
+
+  // 2. Logic cho nhóm Quản lý sản phẩm
+  if (path.startsWith("/sanPham") || path.startsWith("/products")) {
+    const base = "Quản lý sản phẩm";
+
+    if (path.includes("tong-quan")) {
+      return [base, "Danh sách sản phẩm"];
+    }
+
+    if (path.includes("san-pham-chi-tiet")) {
+      return [base, "Chi tiết sản phẩm"];
+    }
+
+    // --- THAY ĐỔI MỚI: Nhận diện trang Thuộc tính gộp ---
+    if (path.includes("thuoc-tinh")) {
+      return [base, "Thuộc tính (Màu/Size...)"];
+    }
+
+    // Mặc định nếu chỉ vào /sanPham
+    return [base];
+  }
 
   return [];
 });
 </script>
 
 <style scoped>
-/* Bạn có thể bỏ qua file style này nếu muốn,
-   vì z-index đã được xử lý bằng class Bootstrap "z-index-1"
-*/
-header {
-  /* z-index: 40; */
-}
+/* Style scoped nếu cần tùy chỉnh thêm */
 </style>

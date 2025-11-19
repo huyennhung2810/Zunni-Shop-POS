@@ -1,72 +1,63 @@
 import { createRouter, createWebHistory } from 'vue-router'
+
+// 1. Import các trang chính
 import PublicHome from '../pages/Home.vue'
 import POS from '../pages/POS.vue'
-import Products from '../pages/Products.vue'
 import Orders from '../pages/Orders.vue'
 import Customers from '../pages/Customers.vue'
 import Discounts from '../pages/Discounts.vue'
 import Employee from '../pages/Employee.vue'
+
+// 2. Import trang Layout cha (cho phần Sản phẩm)
+import Products from '../pages/Products.vue'
+
+// 3. Import các trang con của Sản phẩm
 import SanPhamTong from '../pages/category/SanPhamTong.vue'
-import HoaTiet from '../pages/category/HoaTiet.vue'
-import ChatLieuVai from '../pages/category/ChatLieuVai.vue'
-import KichThuoc from '../pages/category/KichThuoc.vue'
-import KieuDang from '../pages/category/KieuDang.vue'
-import MauSac from '../pages/category/MauSac.vue'
 import SanPhamChiTiet from '../pages/category/SanPhamChiTiet.vue'
+
+// --- THAY ĐỔI QUAN TRỌNG: ---
+// Thay vì import 5 file lẻ, ta chỉ import file gộp này
+import ThuocTinhSanPham from '../pages/category/ThuocTinhSanPham.vue' 
 
 
 const routes = [
   { path: '/', name: 'Home', component: PublicHome },
   { path: '/pos', name: 'POS', component: POS },
-  // { path: '/products', name: 'Products', component: Products },
   { path: '/orders', name: 'Orders', component: Orders },
   { path: '/customers', name: 'Customers', component: Customers },
   { path: '/discounts', name: 'Discounts', component: Discounts },
   { path: '/employee', name: 'Employee', component: Employee },
-  // { path: '/sanPham/:id', name: 'sanPham', component: sanPham },
+
+  // --- CẤU HÌNH ROUTE SẢN PHẨM ---
   { 
     path: '/sanPham', 
     name: 'sanPhamManagement', 
-    component: Products, // Dùng component Products.vue làm layout cha
-    redirect: '/sanPham/tong-quan', // Chuyển hướng mặc định khi vào /sanPham
+    component: Products, // Layout cha
+    redirect: '/sanPham/tong-quan', 
     
-    // 3. Định nghĩa các Route CON
     children: [
-     { 
-        path: 'tong-quan', // Dùng cho trang Sản phẩm (Sản phẩm 1 trong Sidebar cũ)
+      // 1. Trang quản lý danh sách sản phẩm tổng
+      { 
+        path: 'tong-quan', 
         name: 'sanPhamTong', 
         component: SanPhamTong 
       },
+
+      // 2. Trang Chi tiết sản phẩm
       { 
-        path: 'hoa-tiet', // Đường dẫn: /sanPham/hoa-tiet
-        name: 'hoaTiet', 
-        component: HoaTiet 
-      },
-      { 
-        path: 'chat-lieu-vai', // Đường dẫn: /sanPham/chat-lieu-vai
-        name: 'chatLieuVai', 
-        component: ChatLieuVai 
-      },
-      { 
-        path: 'kich-thuoc', // Đường dẫn: /sanPham/kich-thuoc
-        name: 'kichThuoc', 
-        component: KichThuoc 
-      },
-      { 
-        path: 'kieu-dang', // Đường dẫn: /sanPham/kieu-dang
-        name: 'kieuDang', 
-        component: KieuDang 
-      },
-      { 
-        path: 'mau-sac', // Đường dẫn: /sanPham/mau-sac
-        name: 'mauSac', 
-        component: MauSac 
-      },
-      { 
-        path: 'san-pham-chi-tiet', // 2. Đường dẫn sẽ là /sanPham/san-pham-chi-tiet
+        path: 'san-pham-chi-tiet', 
         name: 'sanPhamChiTiet', 
-        component: SanPhamChiTiet // 3. Gán component
+        component: SanPhamChiTiet 
       },
+
+      // 3. --- ROUTE GỘP CHO TẤT CẢ THUỘC TÍNH ---
+      // Đường dẫn mới sẽ là: /sanPham/thuoc-tinh
+      // Ở trang này sẽ có các Tab để chọn Màu sắc, Kích thước, v.v...
+      {
+        path: 'thuoc-tinh',
+        name: 'thuocTinhSanPham',
+        component: ThuocTinhSanPham
+      }
     ]
   },
 ]
@@ -75,4 +66,5 @@ const router = createRouter({
   history: createWebHistory(),
   routes
 })
+
 export default router
